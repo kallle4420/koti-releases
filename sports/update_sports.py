@@ -4,9 +4,9 @@ Kodin urheiludata: hakee sarjojen otteluohjelmat, tulokset ja sarjataulukot ja k
 tiedostoon sports/sports_data.json, jota Koti-sovellus lukee (yksi pyyntö laitteelta, ei avaimia sovelluksessa).
 
 Lähteet (kaikki ilmaisia):
-  - Otteluohjelma: The Odds API v4 GET /v4/sports/{sport_key}/events (ei kuluta krediittejä). Avain ODDS_API_KEY.
-    Jos avainta ei ole tai sarjaa ei ole Odds API:ssa, ohjelma otetaan ESPN:stä / Euroliigan API:sta / liiga.fi:stä.
-  - Sarjataulukot ja tulokset: ESPN:n julkiset JSON-päätepisteet, Euroliigan api-live.euroleague.net, liiga.fi/api/v2.
+  - Otteluohjelma: VAIN The Odds API v4 GET /v4/sports/{sport_key}/events (ei kuluta krediittejä). Avain ODDS_API_KEY.
+  - Sarjataulukot (Karli: ESPN ja Euroliiga vain taulukoihin): ESPN:n julkiset standings-päätepisteet,
+    Euroliigan api-live.euroleague.net ja liiga.fi/api/v2/standings. Tuloksia ei haeta.
 
 Vikasietoisuus: jokainen sarja omassa try/exceptissä. Jos sarjan haku epäonnistuu, edellisen ajon tieto säilyy
 (merkitään "stale"). Haut tehdään peräkkäin, pienellä tauolla ja selkeällä User-Agentilla. Ei logo-osoitteita.
@@ -49,8 +49,8 @@ LEAGUES = {
     "fin": ("Veikkausliiga", "soccer", "soccer_finland_veikkausliiga", "soccer/fin.1", None),
     "nfl": ("NFL", "football", "americanfootball_nfl", "football/nfl", None),
     "ncaaf": ("NCAA-jenkkifutis", "football", "americanfootball_ncaaf", "football/college-football", None),
-    # Tapahtumalajit: gaala / osakilpailu yhtenä rivinä (Odds API listaisi UFC:n ottelut yksitellen).
-    "ufc": ("UFC", "mma", None, "mma/ufc", None),
+    # UFC: Odds API listaa ottelut yksitellen. F1 ja Eurocup: ei Odds API:ssa, vain taulukko.
+    "ufc": ("UFC", "mma", "mma_mixed_martial_arts", None, None),
     "f1": ("Formula 1", "racing", None, "racing/f1", None),
 }
 
@@ -209,90 +209,6 @@ def odds_schedule(sport_key, tm):
 
 # ---------------- ESPN ----------------
 
-def espn_scoreboard(path, sport, days_back, days_fwd):
-    """Koko jakso yhdellä pyynnöllä; jos ESPN hylkää pitkän jakson (400), haetaan viikko kerrallaan, sitten päivä kerrallaan."""
-    today = now_utc().date()
-    start, end = today - dt.timedelta(days=days_back), today + dt.timedelta(days=days_fwd)
-    url = f"https://site.api.espn.com/apis/site/v2/sports/{path}/scoreboard"
-
-    def fetch(a, b):
-        rng = a.strftime('%Y%m%d') if a == b else f"{a.strftime('%Y%m%d')}-{b.strftime('%Y%m%d')}"
-        return get_json(url, {"dates": rng, "limit": 300})
-
-    def span(a, b, step):
-        events, seen = [], set()
-        d = a
-        while d <= b:
-            e = min(b, d + dt.timedelta(days=step - 1))
-            try:
-                part = fetch(d, e)
-            except urllib.error.HTTPError as err:
-                if err.code != 400 or step == 1:
-                    raise
-                part = span(d, e, 1)
-            for ev in (part or {}).get("events", []):
-                if ev.get("id") not in seen:
-                    seen.add(ev.get("id")); events.append(ev)
-            d = e + dt.timedelta(days=1)
-        return {"events": events}
-
-    try:
-        return fetch(start, end)
-    except urllib.error.HTTPError as err:
-        if err.code != 400:
-            raise
-    return span(start, end, 7)
-
-
-def espn_games(data, tm, event_sport):
-    """(tulevat, tulokset) ESPN:n scoreboardista."""
-    upcoming, results = [], []
-    for e in (data or {}).get("events", []):
-        comps = e.get("competitions") or []
-        st = ((e.get("status") or {}).get("type") or {})
-        state = st.get("state", "pre")
-        name = (st.get("name") or "").upper()
-        if "POSTPONED" in name or "CANCEL" in name:
-            status = "postponed"
-        elif state == "post" or st.get("completed"):
-            status = "final"
-        elif state == "in":
-            status = "live"
-        else:
-            status = "scheduled"
-        if event_sport:
-            last = comps[-1] if comps else {}
-            winner = None
-            if status == "final":
-                for c in last.get("competitors") or []:
-                    if c.get("order") == 1 or c.get("winner"):
-                        winner = (c.get("athlete") or {}).get("displayName")
-                        break
-            venue = ((last.get("venue") or {}).get("fullName")) or ((e.get("circuit") or {}).get("fullName"))
-            g = {"id": str(e.get("id")), "commence_time": iso(e.get("date")), "home_team_id": slug(e.get("name", "")),
-                 "home_team_name": e.get("name", ""), "away_team_id": "", "away_team_name": "", "status": status}
-            if venue: g["venue"] = venue
-            if winner: g["winner"] = winner
-            (results if status == "final" else upcoming).append(g)
-            continue
-        comp = comps[0] if comps else {}
-        home = away = None
-        for c in comp.get("competitors") or []:
-            if c.get("homeAway") == "home": home = c
-            else: away = c
-        if not home or not away:
-            continue
-        hn = (home.get("team") or {}).get("displayName", ""); an = (away.get("team") or {}).get("displayName", "")
-        venue = (comp.get("venue") or {}).get("fullName")
-        if status == "final":
-            results.append(game(e.get("id"), e.get("date"), hn, an, tm, home_score=num(home.get("score")), away_score=num(away.get("score")), venue=venue, status=status))
-        else:
-            hs = num(home.get("score")) if status == "live" else None
-            as_ = num(away.get("score")) if status == "live" else None
-            upcoming.append(game(e.get("id"), e.get("date"), hn, an, tm, status=status, venue=venue, home_score=hs, away_score=as_))
-    return upcoming, results
-
-
 def espn_standings(path, sport, tm):
     data = get_json(f"https://site.api.espn.com/apis/v2/sports/{path}/standings")
     groups = []
@@ -321,10 +237,11 @@ def espn_standings(path, sport, tm):
                 pts, gd = v("championshipPts") or v("points"), None
             elif sport == "soccer":
                 pts, gd = v("points"), v("pointDifferential")
-            elif sport == "hockey":
-                pts, gd = v("points"), v("differential") or v("pointDifferential")
             else:
-                pts, gd = None, v("pointDifferential") or v("differential")
+                # Maali-/piste-ero: tehdyt miinus päästetyt (ESPN:n "differential" on joissain lajeissa ottelua kohden).
+                pf, pa = v("pointsFor"), v("pointsAgainst")
+                gd = (pf - pa) if pf is not None and pa is not None else v("pointDifferential")
+                pts = v("points") if sport == "hockey" else None
             if played is None and wins is not None and losses is not None:
                 played = wins + losses + (v("ties") or 0) + (v("otLosses") or 0)
             rank = v("rank") if sport in ("soccer", "racing") else v("playoffSeed")
@@ -366,24 +283,7 @@ def euroleague(comp, tm):
             standings.append(standing(t.get("position") or i + 1, tm, c.get("name", ""), num(t.get("gamesPlayed"), w + l), w, l, None, pf - pa,
                                       ext_id=None, win_pct=round(w / (w + l), 3) if w + l else None, group=grp or None))
         break
-    upcoming, results = [], []
-    now = now_utc()
-    for g in data:
-        start = iso(g.get("utcDate")) or iso(g.get("date"))
-        if not start:
-            continue
-        t = dt.datetime.fromisoformat(start.replace("Z", "+00:00"))
-        if not (now - dt.timedelta(days=7) <= t <= now + dt.timedelta(days=60)):
-            continue
-        hn = ((g.get("local") or {}).get("club") or {}).get("name", "")
-        an = ((g.get("road") or {}).get("club") or {}).get("name", "")
-        venue = (g.get("venue") or {}).get("name")
-        if g.get("played"):
-            results.append(game(g.get("gameCode"), start, hn, an, tm, home_score=num((g.get("local") or {}).get("score")),
-                                away_score=num((g.get("road") or {}).get("score")), venue=venue, status="final", round=g.get("round")))
-        else:
-            upcoming.append(game(g.get("gameCode"), start, hn, an, tm, venue=venue, status="scheduled", round=g.get("round")))
-    return upcoming, results, standings
+    return standings
 
 
 # ---------------- Liiga ----------------
@@ -404,23 +304,7 @@ def liiga(tm):
             gd = num(t.get("goals"), 0) - num(t.get("goalsAgainst"), 0)
         standings.append(standing(t.get("ranking") or i + 1, tm, name, num(t.get("games")), w, l, num(t.get("points")), gd, ext_id=ext,
                                   ot_wins=num(t.get("overtimeWins")), ot_losses=num(t.get("overtimeLosses"))))
-    games = get_json("https://liiga.fi/api/v2/games", {"season": season, "tournament": "runkosarja"})
-    upcoming, results = [], []
-    now = now_utc()
-    for g in games or []:
-        start = iso(g.get("start"))
-        if not start:
-            continue
-        t = dt.datetime.fromisoformat(start.replace("Z", "+00:00"))
-        if not (now - dt.timedelta(days=7) <= t <= now + dt.timedelta(days=60)):
-            continue
-        h, a = g.get("homeTeam") or {}, g.get("awayTeam") or {}
-        hn, an = h.get("teamName") or "", a.get("teamName") or ""
-        if g.get("ended"):
-            results.append(game(g.get("id"), start, hn, an, tm, home_score=num(h.get("goals")), away_score=num(a.get("goals")), status="final"))
-        else:
-            upcoming.append(game(g.get("id"), start, hn, an, tm, status="live" if g.get("started") else "scheduled"))
-    return upcoming, results, standings
+    return standings
 
 
 # ---------------- kokoaminen ----------------
@@ -428,51 +312,40 @@ def liiga(tm):
 def build_league(lid, prev):
     name, sport, odds_key, espn, special = LEAGUES[lid]
     tm = TeamMap()
-    upcoming, results, standings, sources, errors = [], [], [], [], []
-    event_sport = sport in ("mma", "racing")
+    upcoming, standings, sources, errors = [], [], [], []
 
-    # 1) Taulukko ja tulokset (taulukon nimet kanonisiksi ennen otteluohjelmaa).
+    # 1) Sarjataulukko ensin: sen nimet ovat kanoniset joukkueiden id:ille.
     try:
         if special == "liiga":
-            upcoming, results, standings = liiga(tm); sources.append("liiga.fi")
+            standings = liiga(tm); sources.append("liiga.fi")
         elif special in ("E", "U"):
-            upcoming, results, standings = euroleague(special, tm); sources.append("euroleague")
+            standings = euroleague(special, tm); sources.append("euroleague")
+        elif espn:
+            standings = espn_standings(espn, sport, tm); sources.append("espn")
     except Exception as e:  # noqa: BLE001
-        errors.append(f"{special}: {e}")
-    if espn:
-        if sport != "mma":
-            try:
-                standings = espn_standings(espn, sport, tm); sources.append("espn-standings")
-            except Exception as e:  # noqa: BLE001
-                errors.append(f"espn standings: {e}")
-        try:
-            many = sport in ("basketball", "hockey")
-            back, fwd = (21, 120) if event_sport else ((3, 21) if many else (7, 42))
-            upcoming, results = espn_games(espn_scoreboard(espn, sport, back, fwd), tm, event_sport); sources.append("espn-scoreboard")
-        except Exception as e:  # noqa: BLE001
-            errors.append(f"espn scoreboard: {e}")
+        errors.append(f"standings: {e}")
 
-    # 2) Otteluohjelma The Odds API:sta (ilmainen events-päätepiste), jos avain on. Korvaa muiden lähteiden tulevat.
-    if odds_key and ODDS_KEY and not event_sport:
-        try:
-            odds = odds_schedule(odds_key, tm)
-            if odds:
-                # ESPN/liiga.fi-tieto käynnissä olevista (tilanne) säilyy, muuten Odds API:n lista.
-                live = {(g["home_team_id"], g["away_team_id"]): g for g in upcoming if g.get("status") == "live"}
-                upcoming = [live.get((g["home_team_id"], g["away_team_id"]), g) for g in odds]
-                sources.append("the-odds-api")
-        except Exception as e:  # noqa: BLE001
-            errors.append(f"odds: {e}")
+    # 2) Otteluohjelma vain The Odds API:sta (ilmainen events-päätepiste).
+    if odds_key:
+        if not ODDS_KEY:
+            errors.append("ODDS_API_KEY puuttuu")
+        else:
+            try:
+                upcoming = odds_schedule(odds_key, tm); sources.append("the-odds-api")
+            except Exception as e:  # noqa: BLE001
+                errors.append(f"odds: {e}")
 
     upcoming.sort(key=lambda g: g.get("commence_time") or "")
-    results.sort(key=lambda g: g.get("commence_time") or "", reverse=True)
-    entry = {"name": name, "sport": sport, "schedule": upcoming, "standings": standings, "results": results[:60], "sources": sources}
-    # Vikasietoisuus: epäonnistunut osa korvataan edellisen ajon tiedolla.
+    entry = {"name": name, "sport": sport, "schedule": upcoming, "standings": standings, "sources": sources}
+    # Vikasietoisuus: epäonnistunut osa korvataan edellisen ajon tiedolla (menneet ottelut pois).
     if prev:
-        for k in ("schedule", "standings", "results"):
-            if not entry[k] and prev.get(k):
-                entry[k] = prev[k]
-                entry["stale"] = True
+        now_s = now_utc().strftime("%Y-%m-%dT%H:%M:%SZ")
+        if not upcoming and prev.get("schedule") and any("odds" in x or "ODDS" in x for x in errors):
+            entry["schedule"] = [g for g in prev["schedule"] if (g.get("commence_time") or "") >= now_s[:10]]
+            entry["stale"] = True
+        if not standings and prev.get("standings") and any(x.startswith("standings") for x in errors):
+            entry["standings"] = prev["standings"]
+            entry["stale"] = True
     if errors:
         entry["errors"] = errors
     return entry
@@ -496,10 +369,10 @@ def main():
         try:
             leagues[lid] = build_league(lid, prev.get(lid))
         except Exception as e:  # noqa: BLE001  (ei koskaan kaada koko ajoa)
-            leagues[lid] = dict(prev.get(lid) or {"name": LEAGUES[lid][0], "sport": LEAGUES[lid][1], "schedule": [], "standings": [], "results": []})
+            leagues[lid] = dict(prev.get(lid) or {"name": LEAGUES[lid][0], "sport": LEAGUES[lid][1], "schedule": [], "standings": []})
             leagues[lid]["errors"] = [str(e)]
         e = leagues[lid]
-        print(f"{lid:11s} ohjelma {len(e.get('schedule', [])):4d}  tulokset {len(e.get('results', [])):3d}  taulukko {len(e.get('standings', [])):3d}  "
+        print(f"{lid:11s} ohjelma {len(e.get('schedule', [])):4d}  taulukko {len(e.get('standings', [])):3d}  "
               f"{'+'.join(e.get('sources', []))} {('VIRHE ' + '; '.join(e['errors'])) if e.get('errors') else ''}", flush=True)
     data = {"updated_at": now_utc().strftime("%Y-%m-%dT%H:%M:%SZ"), "leagues": leagues}
     # Kirjoitetaan vain, jos sisältö muuttui (updated_at ei yksin aiheuta committia).
