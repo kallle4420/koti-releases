@@ -4,6 +4,8 @@ Koti korvaa TV:n oman aloitusnäkymän. Sen tilalle tulee selkeä, nopea ja main
 
 Tämä repo sisältää vain **valmiit asennuspaketit** (`koti.apk`). Lähdekoodi on erillisessä yksityisessä repossa.
 
+📘 **[Täydellinen käyttöönotto-ohje](KAYTTOONOTTO.md)**: IPTV, API-avaimet, kategorioiden karsiminen, saavutettavuus, YouTuben mainosten ohitus, nappien uudelleenmääritys ja kaikki ADB-komennot.
+
 ---
 
 ## Mitä hyötyä Kodista on
@@ -59,6 +61,8 @@ Tämä repo sisältää vain **valmiit asennuspaketit** (`koti.apk`). Lähdekood
 ---
 
 ## Käyttöönotto
+
+Tarkat ohjeet vaihe vaiheelta: **[KAYTTOONOTTO.md](KAYTTOONOTTO.md)**.
 
 ### 1. Asenna
 1. Lataa uusin `koti.apk` kohdasta **Releases → Latest**.
