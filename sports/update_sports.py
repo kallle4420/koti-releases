@@ -33,7 +33,6 @@ LEAGUES = {
     "liiga": ("Liiga", "hockey", "icehockey_liiga", None, "liiga"),
     "nhl": ("NHL", "hockey", "icehockey_nhl", "hockey/nhl", None),
     "euroleague": ("Euroliiga", "basketball", "basketball_euroleague", None, "E"),
-    "eurocup": ("Eurocup", "basketball", None, None, "U"),
     "nba": ("NBA", "basketball", "basketball_nba", "basketball/nba", None),
     "wnba": ("WNBA", "basketball", "basketball_wnba", "basketball/wnba", None),
     "ncaab": ("NCAA-koripallo", "basketball", "basketball_ncaab", "basketball/mens-college-basketball", None),
@@ -49,9 +48,8 @@ LEAGUES = {
     "fin": ("Veikkausliiga", "soccer", "soccer_finland_veikkausliiga", "soccer/fin.1", None),
     "nfl": ("NFL", "football", "americanfootball_nfl", "football/nfl", None),
     "ncaaf": ("NCAA-jenkkifutis", "football", "americanfootball_ncaaf", "football/college-football", None),
-    # UFC: Odds API listaa ottelut yksitellen. F1 ja Eurocup: ei Odds API:ssa, vain taulukko.
+    # UFC: Odds API listaa ottelut yksitellen.
     "ufc": ("UFC", "mma", "mma_mixed_martial_arts", None, None),
-    "f1": ("Formula 1", "racing", None, "racing/f1", None),
 }
 
 # Joukkueiden nimien yhtenäistys: eri lähteiden nimet -> sisäinen id. Loput hoitaa slug() + vertailu taulukkoon.
