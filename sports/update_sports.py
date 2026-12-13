@@ -210,9 +210,38 @@ def odds_schedule(sport_key, tm):
 # ---------------- ESPN ----------------
 
 def espn_scoreboard(path, sport, days_back, days_fwd):
+    """Koko jakso yhdellä pyynnöllä; jos ESPN hylkää pitkän jakson (400), haetaan viikko kerrallaan, sitten päivä kerrallaan."""
     today = now_utc().date()
-    rng = f"{(today - dt.timedelta(days=days_back)).strftime('%Y%m%d')}-{(today + dt.timedelta(days=days_fwd)).strftime('%Y%m%d')}"
-    return get_json(f"https://site.api.espn.com/apis/site/v2/sports/{path}/scoreboard", {"dates": rng, "limit": 500})
+    start, end = today - dt.timedelta(days=days_back), today + dt.timedelta(days=days_fwd)
+    url = f"https://site.api.espn.com/apis/site/v2/sports/{path}/scoreboard"
+
+    def fetch(a, b):
+        rng = a.strftime('%Y%m%d') if a == b else f"{a.strftime('%Y%m%d')}-{b.strftime('%Y%m%d')}"
+        return get_json(url, {"dates": rng, "limit": 300})
+
+    def span(a, b, step):
+        events, seen = [], set()
+        d = a
+        while d <= b:
+            e = min(b, d + dt.timedelta(days=step - 1))
+            try:
+                part = fetch(d, e)
+            except urllib.error.HTTPError as err:
+                if err.code != 400 or step == 1:
+                    raise
+                part = span(d, e, 1)
+            for ev in (part or {}).get("events", []):
+                if ev.get("id") not in seen:
+                    seen.add(ev.get("id")); events.append(ev)
+            d = e + dt.timedelta(days=1)
+        return {"events": events}
+
+    try:
+        return fetch(start, end)
+    except urllib.error.HTTPError as err:
+        if err.code != 400:
+            raise
+    return span(start, end, 7)
 
 
 def espn_games(data, tm, event_sport):
