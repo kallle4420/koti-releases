@@ -1,95 +1,101 @@
 # Koti – kotinäkymä Android TV:lle ja Google TV:lle
 
-Koti korvaa TV:n oman aloitusnäkymän. Sen tilalle tulee selkeä, nopea ja mainokseton koti, joka kokoaa yhteen paikkaan sovellukset, IPTV-kanavat, elokuvat, sarjat ja urheilun.
+Koti korvaa TV:n oman aloitusnäkymän. Sen tilalle tulee selkeä, nopea ja mainokseton koti, joka kokoaa yhteen paikkaan sovellukset, IPTV-kanavat, TV-oppaan, elokuvat, sarjat ja urheilun.
 
 Tämä repo sisältää vain **valmiit asennuspaketit** (`koti.apk`). Lähdekoodi on erillisessä yksityisessä repossa.
 
-📘 **[Täydellinen käyttöönotto-ohje](KAYTTOONOTTO.md)**: IPTV, API-avaimet, kategorioiden karsiminen, saavutettavuus, YouTuben mainosten ohitus, nappien uudelleenmääritys ja kaikki ADB-komennot.
+📘 **[Käyttöohje](KAYTTOONOTTO.md)**: asennus, ohjattu käyttöönotto, API-avaimet, asetukset, saavutettavuus, YouTuben mainosten ohitus, napit ja ADB-komennot.
+
+---
+
+## Asennus Downloaderilla (helpoin)
+
+1. Asenna TV:lle **Downloader** (AFTVnews) Google Playsta.
+2. Salli Downloaderille asennus tuntemattomista lähteistä: *TV:n asetukset → Yksityisyys / Tietoturva → Tuntemattomat sovellukset → Downloader*.
+3. Avaa Downloader ja kirjoita koodi **`6098254`**, tai osoite **http://aftv.news/6098254**.
+4. Lataus alkaa, ja Downloader kysyy asennusta. Valitse **Asenna**, sitten **Avaa**.
+
+Vaihtoehtoisesti lataa uusin `koti.apk` kohdasta **Releases → Latest** ja siirrä se TV:lle muistitikulla tai ADB:llä.
 
 ---
 
 ## Mitä hyötyä Kodista on
 
-- **Ei mainoksia eikä suosituksia, joita et pyytänyt.** Google TV:n aloitusnäkymä täyttyy mainoksista ja palveluiden nostoista. Kodissa näkyy vain se, mitä itse käytät.
-- **Kaikki yhdessä paikassa.** Sovellukset, suorat kanavat, TV-opas, elokuvat, sarjat ja urheilu löytyvät samasta yläpalkista. Erillistä IPTV-sovellusta ei tarvita.
-- **Elokuvat ja sarjat näyttävät suoratoistopalvelulta.** IPTV-palvelun kirjastoon haetaan kuvaukset, julisteet, trailerit, näyttelijät ja arvosanat (IMDb, Rotten Tomatoes).
-- **Nopea.** Tiedot tallennetaan laitteelle, joten haku, kategoriat ja genret toimivat heti eivätkä odota verkkoa.
-- **Kaukosäädin omaan käyttöön.** Napit voi määrittää uudelleen, ja puhelinta voi käyttää kaukosäätimenä.
-- **Asetukset puhelimella.** Pitkät osoitteet, tunnukset ja API-avaimet kirjoitetaan puhelimella, ei TV:n näppäimistöllä.
+- **Ei mainoksia eikä pyytämättömiä suosituksia.** Näkyvissä on vain se, mitä itse käytät.
+- **Kaikki yhdessä paikassa.** Sovellukset, suorat kanavat, TV-opas, elokuvat, sarjat ja urheilu samassa yläpalkissa. Erillistä IPTV-sovellusta ei tarvita.
+- **Elokuvat ja sarjat kuin suoratoistopalvelussa.** Kuvaukset, julisteet, nimilogot, trailerit, näyttelijät, palkinnot ja arvosanat (IMDb, Rotten Tomatoes).
+- **Nopea.** Tiedot tallennetaan laitteelle, joten haku, kategoriat ja rivit toimivat heti. Heikommille laitteille on kevyt tila.
+- **Näköisesi.** Etusivun asettelu, tausta, kello, yläpalkki, korttikoko, fontti ja värit valitaan itse.
+- **Puhelin apuna.** Tunnukset, avaimet ja listat kirjoitetaan puhelimella, ja puhelinta voi käyttää kaukosäätimenä.
 
 ---
 
-## Ominaisuudet
+## Ominaisuudet (1.3.8)
 
-### Etusivu
-- Iso HERO-näkymä: valitun kohteen kuva tai traileri, kuvaus ja painikkeet.
-- Rivit: Jatka katsomista, sovellukset, suosikkikanavat sekä elokuva- ja sarjarivit.
-- Yläpalkki: Haku, Etusivu, Sovellukset, IPTV, Elokuvat, Sarjat, Urheilu ja Asetukset.
-- Väriteema on vaihdettavissa. Näytönsäästäjä näyttää elokuvien julisteita valitusta MDBList-listasta, ja TV voi sammua sen jälkeen itsestään.
+### Ohjattu käyttöönotto
+- Ensimmäisellä avauksella TV näyttää ohjatun käyttöönoton, yksi asia sivulla: kieli, täytetäänkö puhelimella vai kaukosäätimellä, IPTV-tunnukset, lataus, TMDB-, OMDb- ja MDBList-avaimet ohjeineen, maat ja kielet sekä ulkoasu.
+- Puhelimella täyttäminen: lue QR-koodi, niin pitkät osoitteet ja avaimet kirjoitetaan puhelimella. Samassa kohdassa voi palauttaa varmuuskopion.
+- Elokuvien ja sarjojen tietojen haku alkaa heti, ja edistyminen näkyy oikeassa yläkulmassa ensimmäisen kerran ajan.
+
+### Etusivu ja ulkoasu
+- Kolme etusivua: tavallinen (hero + rivit), koko ruudun hero ja minimalistinen (kello, sovellukset ja Jatka katsomista).
+- Hero näyttää valitun kohteen taustakuvan, nimilogon ja trailerin. Heron tummennus ja trailerin koko ovat säädettävissä.
+- Jatka katsomista -rivillä myös Netflixin ja Disney+:n kesken jääneet, oikeilla kuvilla ja tiedoilla.
+- Taustat (aurora, viisto, viivat, oma kuva puhelimelta), kellon tyyli, yläpalkin tyyli (pilleri tai laajeneva), korttikoko, kohdistuksen tyyli, fonttikoko ja väripaketit.
+- **Kevyt tila** heikommille laitteille (valitaan asetuksista).
+- Näytönsäästäjä elokuvien julisteilla, myös Androidin omana näytönsäästäjänä.
+
+### Haku
+- Kodin oma näppäimistö, viimeisimmät haut ja tulokset välilehdillä (elokuvat, sarjat, kokoelmat, kanavat, sovellukset).
 
 ### IPTV ja TV-opas
-- Tuki Xtream Codes -palveluille ja M3U-soittolistoille.
-- TV-näkymässä kategoriat ovat vasemmalla ja kanavat ohjelmatietoineen oikealla. Mukana on esikatselu.
-- TV-opas (EPG) on palvelulta tai omasta XMLTV-osoitteesta.
-- Suosikit ja omat kanavaryhmät. Kanavia voi järjestää, piilottaa ja nimetä uudelleen.
-- Kielitunnukset tunnistetaan automaattisesti (FI, UK, SE, NL, TR …), ja vieraskieliset kategoriat voi suodattaa pois.
-- Saman kanavan eri laadut (4K, FHD, HD, SD) voi yhdistää yhdeksi kanavaksi. Laatu valitaan soittimesta.
+- Xtream Codes ja M3U (get.php-osoite muunnetaan automaattisesti Xtreamiksi). Varapalvelimet, jos pääpalvelin ei vastaa.
+- TV-näkymä: kapea kategoriapaneeli ja 3 tunnin opas. Ohjelmakohdistin liikkuu ohjelma kerrallaan, ja valitun ohjelman tiedoissa näkyy kolme seuraavaa.
+- **Opastila soittimessa:** oikea nuoli avaa koko ruudun kuvan päälle neljän kanavan oppaan.
+- Opas palvelulta tai omasta XMLTV-osoitteesta. Ohjelmat osuvat oikeille kanaville myös maakohtaisilla etuliitteillä.
+- Suosikit, omat ryhmät, piilotus, uudelleennimeäminen, maakoodisuodatin ja saman kanavan laatujen yhdistäminen.
 
 ### Elokuvat ja sarjat
-- Kategoriat ja automaattiset genret.
-- Suodattimet: vuosi, maa ja järjestys (IMDb, Rotten Tomatoes, uusimmat, nimi).
-- Tietosivulla on kuvaus, arvosanat, traileri, näyttelijät, kokoelma ja suositukset.
-- Elokuvan eri versiot (laatu ja ääni) näkyvät yhtenä korttina.
-- Kokoelmat (esim. elokuvasarjat) näyttävät, montako osaa kokoelmasta löytyy ja montako niitä on yhteensä.
-- Oma lista, katsotut-merkinnät, Uudet jaksot -rivi ja "Arvo katsottavaa".
-- MDBList-listat omina riveinään (esim. IMDb Top 250).
+- Kategoriat (myös julisteseinä- ja taustakuvanäkymä), automaattiset genret, suodattimet ja järjestys (IMDb, Rotten Tomatoes, uusimmat, nimi).
+- Rivit: Sinulle (peukkujen perusteella), palkitut (Oscar, Emmy, Golden Globe), teemarivit (esim. aikamatkat, ryöstöt, true crime), MDBList-listat ja kokoelmat.
+- Tietosivu: kuvaus, arvosanat, palkinnot, traileri, näyttelijät, kokoelma, suositukset, versiot (laatu ja ääni) ja peukut.
+- Sarjoissa jaksot ensin ja kausilista. Oma lista, katsotut ja Uudet jaksot.
+- Jos elokuvan tiedosto ei toimi, soitin vaihtaa itse saman elokuvan toiseen versioon samasta kohdasta.
 
 ### Urheilu
-- Tämän päivän urheilu poimitaan TV-oppaasta: Nyt käynnissä, Tänään myöhemmin ja lajeittain.
+- Otteluohjelmat, tulokset, sarjataulukot, pörssit ja pudotuspelikaaviot: jalkapallo (UCL, suuret sarjat, Veikkausliiga), NHL ja Liiga, NBA, Euroliiga ja Korisliiga, NFL, UFC ja muita.
+- Joukkueiden logot ja värit, suosikkijoukkueet, muistutukset ja suosikkikanavat.
+- Kanava löytyy TV-oppaasta automaattisesti, ja keltainen nappi avaa käynnissä olevan ottelun suoraan koko ruudulle.
 
 ### Soitin
-- Ääniraidat, tekstitykset ja automaattinen tekstityskieli. Puuttuvia tekstityksiä voi hakea SubDL:stä.
-- Ääni- ja tekstitysviive, yötila ja kuvasuhteet.
-- Kelaus suorassa lähetyksessä, edellinen kanava ja kanavalista soittimessa.
-- Intron ohitus ja lopputeksteissä "Katso seuraava".
+- Ääniraidat, tekstitykset, automaattinen tekstityskieli ja SubDL-haku. Raitavalinnat muistetaan.
+- Ääni- ja tekstitysviive, yötila, puheen korostus ja kuvasuhteet.
+- Kelaus suorassa lähetyksessä, edellinen kanava, intron ohitus ja seuraava jakso.
 
-### Kaukosäädin ja puhelin
-- Kaukosäätimen napit voi määrittää uudelleen. Mukana on pikavalikko, uniajastin, mainosten ja introjen ohitus sekä tulojen vaihto.
-- Puhelin kaukosäätimenä QR-koodilla.
-- Puhelimella voi muokata kategorioita, kanavia ja TV-opasta, yhdistää kanavia, syöttää API-avaimet ja tehdä varmuuskopion.
+### Kaukosäädin, puhelin ja muut
+- Nappien uudelleenmääritys, pikavalikko, uniajastin, YouTuben mainosten ohitus ja HDMI-tulojen vaihto.
+- Puhelimella: kaukosäädin, kategoriat, kanavat, opas, kanavien yhdistäminen, API-avaimet, logot, taustakuva ja varmuuskopio.
+- Trakt-synkronointi, WireGuard-VPN ja linkit omiin suoratoistopalveluihin.
 
 ---
 
-## Käyttöönotto
+## Tee Kodista TV:n koti (Google TV)
 
-Tarkat ohjeet vaihe vaiheelta: **[KAYTTOONOTTO.md](KAYTTOONOTTO.md)**.
-
-### 1. Asenna
-1. Lataa uusin `koti.apk` kohdasta **Releases → Latest**.
-2. Siirrä tiedosto TV:lle, esimerkiksi Downloader-sovelluksella tai USB-tikulla, ja asenna se. Salli ensin TV:n asetuksista asennus tuntemattomista lähteistä sille sovellukselle, jolla asennat.
-
-### 2. Aloita puhelimella
-1. Avaa Koti. TV näyttää QR-koodin.
-2. Lue koodi puhelimella. Puhelimeen aukeaa ohjattu aloitus, joka etenee vaihe kerrallaan:
-   - **IPTV-tunnukset:** Xtream-palvelin, käyttäjätunnus ja salasana, tai M3U-osoite. Yhteys testataan heti.
-   - **API-avaimet:** TMDB (kuvaukset ja julisteet), OMDb (IMDb- ja RT-arvosanat), MDBList (listat) ja SubDL (tekstitykset). Jokaisen kohdalla on linkki sivulle, josta saat ilmaisen avaimen. Avaimet voi lisätä myös myöhemmin.
-3. TV lataa kanavat ja kirjaston. Sen jälkeen valitaan kielet, joiden kategoriat näytetään.
-
-### 3. Tee Kodista TV:n koti (Google TV)
 Google TV ei anna vaihtaa aloitusnäkymää suoraan. Koti hoitaa sen saavutettavuuspalvelulla:
 - Kytke **Asetukset → Järjestelmä → Saavutettavuus → Koti** päälle.
-- Jos kytkin ei käänny ("rajoitettu asetus"), anna lupa kerran ADB:llä (esim. puhelimen Bugjaeger-sovelluksella):
+- Jos kytkin ei käänny ("rajoitettu asetus"), anna lupa kerran ADB:llä:
   ```
   adb shell pm grant fi.koti.tv android.permission.WRITE_SECURE_SETTINGS
   ```
-  Sen jälkeen Koti kytkee palvelun itse päälle.
+  Sen jälkeen Koti pitää palvelun itse päällä. Tarkemmin [käyttöohjeen](KAYTTOONOTTO.md) kohdassa 5.
 
-### 4. Päivitykset
-Koti tarkistaa päivitykset tästä reposta: **Asetukset → Tarkista päivitys**. Kaikki versiot on allekirjoitettu samalla avaimella, joten päivitys asentuu vanhan päälle ja asetukset säilyvät.
+## Päivitykset
+
+Koti tarkistaa päivitykset tästä reposta: **Asetukset → Järjestelmä → Päivitykset**. Kaikki versiot on allekirjoitettu samalla avaimella, joten päivitys asentuu vanhan päälle ja asetukset säilyvät. Jokaisen version muutoslista näkyy sen Release-sivulla.
 
 ---
 
 ## Huom
 - Koti on henkilökohtainen projekti, ei virallinen tuote.
 - Koti ei sisällä eikä jaa mitään TV- tai videosisältöä. IPTV-palvelu ja API-avaimet ovat käyttäjän omia.
-- Jokaisen version muutoslista näkyy sen Release-sivulla.
+- Elokuvien ja sarjojen tiedot: TMDB. Tämä tuote käyttää TMDB:n rajapintaa, mutta TMDB ei ole hyväksynyt eikä sertifioinut sitä.

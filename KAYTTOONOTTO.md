@@ -2,44 +2,56 @@
 
 Tämä ohje vie läpi kaiken: asennuksen, IPTV:n, API-avaimet, kategorioiden karsimisen, saavutettavuuspalvelun, YouTuben mainosten ohituksen, nappien uudelleenmäärityksen ja kaikki ADB-komennot.
 
-> Lyhyesti: asenna `koti.apk` → avaa Koti → skannaa QR-koodi puhelimella → anna IPTV-tunnukset → karsi kielet ja kategoriat niin, että nimikkeitä jää **alle 40 000** → lisää API-avaimet → ota saavutettavuuspalvelu käyttöön.
+> Lyhyesti: asenna Koti Downloaderilla (koodi **6098254**) → avaa Koti → käy ohjattu käyttöönotto läpi (puhelimella tai kaukosäätimellä) → karsi kielet ja kategoriat niin, että nimikkeitä jää **alle 40 000** → ota saavutettavuuspalvelu käyttöön.
 
 ---
 
 ## 1. Asennus
 
-1. Lataa uusin `koti.apk` tämän sivun **Releases**-osiosta.
-2. Siirrä tiedosto TV:lle jollakin näistä tavoista:
-   - **Downloader** -sovellus (Google Play): kirjoita Releases-sivun osoite ja lataa `koti.apk`.
-   - **Send Files to TV** tai muistitikku.
-   - ADB tietokoneelta tai puhelimelta: `adb install -r koti.apk` (katso kohta 8).
-3. Salli tarvittaessa tuntemattomien sovellusten asennus: *Asetukset → Yksityisyys / Tietoturva → Tuntemattomat sovellukset* → salli sovellukselle, jolla asennat.
-4. Avaa Koti. Kun TV kysyy oletuskotinäkymää, valitse **Koti** ja **Aina**. Google TV:llä kotinäkymän korvaa saavutettavuuspalvelu (kohta 5).
+### 1.1 Downloaderilla (suositus)
 
-Päivitykset: *Asetukset → Tarkista päivitys*. Koti lataa uuden version tältä sivulta itse.
+1. Asenna TV:lle **Downloader** (AFTVnews) Google Playsta.
+2. Salli Downloaderille tuntemattomien sovellusten asennus: *TV:n asetukset → Yksityisyys / Tietoturva → Tuntemattomat sovellukset → Downloader*.
+3. Avaa Downloader ja kirjoita osoitekenttään koodi **`6098254`** (tai osoite **http://aftv.news/6098254**) ja paina **Go**.
+4. Uusin `koti.apk` latautuu. Valitse **Asenna** ja sitten **Avaa**. Downloaderin voi tämän jälkeen poistaa APK-tiedoston kysyessä (**Delete**), sillä päivitykset tulevat Kodin kautta.
+
+### 1.2 Muut tavat
+
+- Lataa `koti.apk` tämän sivun **Releases**-osiosta ja siirrä se TV:lle muistitikulla tai **Send Files to TV** -sovelluksella.
+- ADB tietokoneelta tai puhelimelta: `adb install -r koti.apk` (katso kohta 8).
+
+Android TV:llä valitse ensimmäisellä Home-painalluksella oletuskotinäkymäksi **Koti** ja **Aina**. Google TV:llä kotinäkymän korvaa saavutettavuuspalvelu (kohta 5).
+
+**Päivitykset:** *Asetukset → Järjestelmä → Päivitykset → Tarkista päivitykset nyt*. Samasta kohdasta voi kytkeä automaattisen tarkistuksen ja tarkistuksen aina Kotia avattaessa. Päivitys asentuu vanhan päälle, ja asetukset säilyvät.
 
 ---
 
-## 2. IPTV:n käyttöönotto
+## 2. Ohjattu käyttöönotto
 
-### 2.1 Aloitus puhelimella (suositus)
+Koti näyttää ohjatun käyttöönoton **ensimmäisellä avauksella**, ennen etusivua. Se on pakollinen kerran, ja sen jälkeen sitä ei näytetä uudelleen. Jokaisella sivulla on yksi asia:
 
-1. Koti näyttää ensimmäisellä käynnistyksellä **QR-koodin**. Skannaa se puhelimella. Puhelimen ja TV:n pitää olla samassa kotiverkossa.
-2. Puhelimeen aukeaa Kodin aloitussivu. Valitse palvelun tyyppi:
+1. **Kieli** (toistaiseksi suomi).
+2. **Täytetäänkö puhelimella vai kaukosäätimellä.** Puhelimella on helpointa: lue QR-koodi puhelimella (laitteiden pitää olla samassa kotiverkossa), niin tunnukset ja avaimet kirjoitetaan puhelimen sivulla. Tällä sivulla voi myös **palauttaa varmuuskopion** puhelimelta.
+3. **IPTV-tunnukset:**
    - **Xtream Codes**: palvelimen osoite (esim. `http://palvelin.com:8080`), käyttäjätunnus ja salasana.
    - **M3U**: soittolistan osoite. Jos osoite on muotoa `…/get.php?username=…&password=…`, Koti muuntaa sen automaattisesti Xtreamiksi, jolloin elokuvat, sarjat ja TV-opas toimivat paremmin.
-3. Paina **Tarkista ja jatka**. Koti testaa yhteyden palveluun.
-4. Seuraavilla sivuilla voi liittää API-avaimet (kohta 4). Ne voi lisätä myös myöhemmin.
+   - Jos et käytä IPTV:tä, valitse **En käytä IPTV:tä**.
+4. **Lataus:** kanavat, elokuvat ja sarjat haetaan. Iso palvelu voi viedä muutaman minuutin.
+5. **TMDB-avain** (kuvaukset, julisteet, trailerit). Elokuvien ja sarjojen läpikäynti alkaa heti, ja sen edistyminen näkyy oikeassa yläkulmassa ("TMDB n %") ensimmäisen kerran ajan.
+6. **OMDb-avain** (IMDb- ja Rotten Tomatoes -arvosanat, palkinnot).
+7. **MDBList-avain** (listat). Jokaisen avaimen kohdalla on QR-koodi sivulle, josta saat ilmaisen avaimen. Avaimet voi ohittaa ja lisätä myöhemmin.
+8. **Maat ja kielet:** valitse kielitunnukset, joiden kategoriat jäävät näkyviin (esim. **FI** ja **EN**). Pidä nimikkeitä alle 40 000 (kohta 3).
+9. **Ulkoasu:** etusivun tyyli ja värit. Lopussa näkyy arvio, milloin elokuvat ja sarjat ovat valmiina.
 
-### 2.2 Lataus ja kielisuodatus
+Jos vaihdat myöhemmin IPTV-tunnukset, Koti tekee vain latauksen ja kielivalinnan uudelleen.
 
-1. TV:lle aukeaa latausnäkymä, joka hakee kanavat, elokuvat ja sarjat. Iso palvelu voi viedä muutaman minuutin.
-2. Seuraavaksi Koti kysyy **kielet**: valitse ne kielitunnukset, joiden kategoriat jäävät näkyviin (esim. **FI** ja **EN**). Muut kategoriat piilotetaan.
-3. Lopuksi Koti kysyy, otetaanko lisätietojen API:t käyttöön.
+### 2.1 TV-opas (EPG)
 
-### 2.3 TV-opas (EPG)
+*Asetukset → IPTV ja TV-opas*: käytä palvelun omaa opasta tai lisää oma XMLTV-osoite. Kanavien logot voi hakea oppaasta. Samalla sivulla voi lisätä **varapalvelimet**, joita käytetään, jos pääpalvelin ei vastaa.
 
-*Asetukset → IPTV/EPG → EPG*: käytä palvelun omaa opasta tai lisää oma XMLTV-osoite. Kanavien logot voi hakea oppaasta.
+TV-näkymässä:
+- **Oikea/vasen** liikkuu oppaassa ohjelma kerrallaan, **ylös/alas** vaihtaa kanavaa samaan kellonaikaan.
+- Soittimessa **oikea nuoli** avaa opastilan: kuva pysyy koko ruudulla ja alhaalla näkyy neljän kanavan opas. **Back** sulkee sen.
 
 ---
 
@@ -53,7 +65,7 @@ IPTV-palveluissa on usein satoja tuhansia elokuvia ja jaksoja kymmenillä kielil
 
 **Näin karsit:**
 
-1. *Asetukset → IPTV/EPG → Kategoriat: näytä ja piilota, kielisuodatus*.
+1. *Asetukset → IPTV ja TV-opas → Kategoriat: näytä ja piilota, kielisuodatus*.
 2. Valitse **Kielet…** ja jätä vain ne kielet, joita oikeasti katsot (esim. FI, EN). Muiden kielten kategoriat piiloutuvat kerralla.
 3. Käy lista läpi ja piilota OK:lla yksittäiset turhat kategoriat, esimerkiksi:
    - toisen maan ja kielen kokoelmat (TR, AR, IN, PL, DE …)
@@ -68,7 +80,7 @@ Vinkki: aloita tiukasti (esim. vain FI + EN) ja lisää myöhemmin, jos jotain p
 
 ## 4. API-avaimet
 
-Kaikki avaimet ovat ilmaisia henkilökohtaiseen käyttöön. Avaimet lisätään joko puhelimella (*Asetukset → Puhelin kaukosäädin → Asetukset → API-avaimet*, tai aloitussivulla) tai TV:llä (*Asetukset → API-avaimet*). Puhelimella liittäminen on helpointa.
+Kaikki avaimet ovat ilmaisia henkilökohtaiseen käyttöön. Avaimet lisätään joko puhelimella (*Asetukset → Puhelin* → lue QR-koodi → *API-avaimet*, tai käyttöönotossa) tai TV:llä (*Asetukset → API-avaimet*). Puhelimella liittäminen on helpointa.
 
 | Avain | Mihin | Pakollinen? |
 |---|---|---|
@@ -163,7 +175,7 @@ Android 13+ estää saavutettavuuden sovelluksilta, joita ei ole asennettu Googl
    ```
    adb shell cmd notification allow_listener fi.koti.tv/fi.koti.tv.remap.MediaListener
    ```
-3. *Asetukset → Nappien uudelleenmääritys* → **Mainosten ohitus (YouTube)** → päälle.
+3. *Asetukset → Kaukosäädin* → **Mainosten ohitus (YouTube)** → päälle.
 4. Rivillä näkyy, montako mainosta on ohitettu. Jos ohitus ei toimi, valitse **Näytä YouTuben toistotiedot** ja katso YouTubessa video, jossa on mainos. Ota kuva tiedoista vianetsintää varten.
 
 Samalla sivulla voi kytkeä myös intron, kertauksen ja lopputekstien ohituksen.
@@ -173,7 +185,7 @@ Samalla sivulla voi kytkeä myös intron, kertauksen ja lopputekstien ohituksen.
 ## 7. Nappien uudelleenmääritys
 
 1. Saavutettavuuspalvelun pitää olla päällä (kohta 5).
-2. *Asetukset → Nappien uudelleenmääritys* → lisää nappi → **paina kaukosäätimen nappia**, jota haluat muuttaa.
+2. *Asetukset → Kaukosäädin* → lisää nappi → **paina kaukosäätimen nappia**, jota haluat muuttaa.
 3. Valitse, muutetaanko **lyhyt** vai **pitkä painallus**, ja valitse toiminto:
    - Avaa sovellus
    - Avaa Kodin sivu (IPTV, Elokuvat, Sarjat …)
@@ -183,7 +195,7 @@ Samalla sivulla voi kytkeä myös intron, kertauksen ja lopputekstien ohituksen.
    - Estä nappi
    - Napin oma toiminto.
 4. Esimerkkejä: Netflix-nappi avaa IPTV:n, pitkä Home avaa pikavalikon, YouTube-nappi avaa Elokuvat.
-5. Puhelimella voi käyttää kaukosäädintä: *Asetukset → Puhelin kaukosäädin* → skannaa QR-koodi.
+5. Puhelimella voi käyttää kaukosäädintä: *Asetukset → Puhelin* → skannaa QR-koodi.
 
 Jos käytössä oli aiemmin erillinen Napinvaihtaja-sovellus, poista se, jotta napit eivät toimi kahdesti.
 
@@ -227,3 +239,27 @@ Kun komennot on ajettu, kehittäjäasetusten virheenkorjauksen voi kytkeä pois.
 - **Arvosanat puuttuvat:** OMDb:n päiväraja (1 000) on täynnä. Tiedot täydentyvät seuraavana päivänä.
 - **Puhelin ei saa yhteyttä TV:hen:** laitteiden pitää olla samassa verkossa. Jos VPN on päällä, kytke *Kotiverkko tunnelin ohi* päälle VPN-asetuksista.
 - **Vianraportti:** *Asetukset → Järjestelmä → Vianraportti* näyttää osoitteen ja PIN-koodin, joilla lokin saa puhelimelle.
+- **Koti tuntuu hitaalta heikommalla laitteella:** kytke *Asetukset → Ulkoasu → Suorituskyky → Kevyt tila* päälle. Se kevennää etusivua ja animaatioita.
+
+---
+
+## 10. Asetukset lyhyesti
+
+Asetusten vasen valikko (1.3.8):
+
+| Kohta | Mitä siellä on |
+|---|---|
+| Android | TV:n omat asetukset |
+| Puhelin | QR-koodi puhelinsivulle: kaukosäädin, API-avaimet, kanavat, logot, taustakuva, varmuuskopio |
+| Ulkoasu | Etusivun tyyli, tausta, kello, yläpalkki, korttikoko, kohdistus, fontti, värit, heron tummennus, kevyt tila |
+| IPTV ja TV-opas | Tunnukset, varapalvelimet, opas, kategoriat ja kielisuodatus |
+| Elokuvat ja sarjat | Rivit, teemarivit, MDBList-listat, suoratoistopalvelut, Fanart-logot ja -taustat |
+| Trailerit | Trailerit heroissa, kesto ja koko |
+| Soitin | Tekstitykset, viiveet, yötila, intron ohitus, esikatselukuvat |
+| Urheilu | Sarjat, suosikkikanavat, muistutukset, lajien piilotus |
+| Näytönsäästäjä | Viive, tyyli, lista ja TV:n sammutus |
+| Katsotut | Katsottujen lista ja merkinnät |
+| API-avaimet | TMDB, OMDb, MDBList, SubDL, Fanart, Trakt |
+| VPN | WireGuard |
+| Kaukosäädin | Nappien uudelleenmääritys, mainosten ohitus, pikavalikko |
+| Järjestelmä | Saavutettavuus, päivitykset, vianraportti, tietolähteet |
