@@ -6,6 +6,8 @@ Tämä repo sisältää vain **valmiit asennuspaketit** (`koti.apk`). Lähdekood
 
 📘 **[Käyttöohje](KAYTTOONOTTO.md)**: asennus, ohjattu käyttöönotto, API-avaimet, asetukset, saavutettavuus, YouTuben mainosten ohitus, napit ja ADB-komennot.
 
+📱 **[Koti puhelimelle](https://github.com/kallle4420/Koti-phone-releases)**: samat elokuvat, sarjat, kanavat ja urheilu Android-puhelimella.
+
 ---
 
 ## Asennus Downloaderilla (helpoin)
@@ -15,7 +17,7 @@ Tämä repo sisältää vain **valmiit asennuspaketit** (`koti.apk`). Lähdekood
 3. Avaa Downloader ja kirjoita koodi **`6098254`**, tai osoite **http://aftv.news/6098254**.
 4. Lataus alkaa, ja Downloader kysyy asennusta. Valitse **Asenna**, sitten **Avaa**.
 
-Vaihtoehtoisesti lataa uusin `koti.apk` kohdasta **Releases → Latest** ja siirrä se TV:lle muistitikulla tai ADB:llä.
+Vaihtoehtoisesti lataa uusin `koti.apk` [uusimman version sivulta](https://github.com/kallle4420/koti-releases/releases/latest) ja siirrä se TV:lle muistitikulla tai ADB:llä.
 
 ---
 
@@ -30,52 +32,59 @@ Vaihtoehtoisesti lataa uusin `koti.apk` kohdasta **Releases → Latest** ja siir
 
 ---
 
-## Ominaisuudet (1.3.8)
+## Ominaisuudet (1.4.2)
 
-### Ohjattu käyttöönotto
-- Ensimmäisellä avauksella TV näyttää ohjatun käyttöönoton, yksi asia sivulla: kieli, täytetäänkö puhelimella vai kaukosäätimellä, IPTV-tunnukset, lataus, TMDB-, OMDb- ja MDBList-avaimet ohjeineen, maat ja kielet sekä ulkoasu.
-- Puhelimella täyttäminen: lue QR-koodi, niin pitkät osoitteet ja avaimet kirjoitetaan puhelimella. Samassa kohdassa voi palauttaa varmuuskopion.
-- Elokuvien ja sarjojen tietojen haku alkaa heti, ja edistyminen näkyy oikeassa yläkulmassa ensimmäisen kerran ajan.
+### Käyttöönotto
+- Ohjattu käyttöönotto suomeksi tai englanniksi: tunnukset, lataus, maat, lisäpalvelut ja värit.
+- Lue QR-koodi, niin tunnukset ja avaimet kirjoitetaan puhelimella. Kaukosäätimelläkin onnistuu.
+- Varmuuskopion voi palauttaa heti alussa.
 
 ### Etusivu ja ulkoasu
-- Kolme etusivua: tavallinen (hero + rivit), koko ruudun hero ja minimalistinen (kello, sovellukset ja Jatka katsomista).
-- Hero näyttää valitun kohteen taustakuvan, nimilogon ja trailerin. Heron tummennus ja trailerin koko ovat säädettävissä.
-- Jatka katsomista -rivillä myös Netflixin ja Disney+:n kesken jääneet, oikeilla kuvilla ja tiedoilla.
-- Taustat (aurora, viisto, viivat, oma kuva puhelimelta), kellon tyyli, yläpalkin tyyli (pilleri tai laajeneva), korttikoko, kohdistuksen tyyli, fonttikoko ja väripaketit.
-- **Kevyt tila** heikommille laitteille (valitaan asetuksista).
-- Näytönsäästäjä elokuvien julisteilla, myös Androidin omana näytönsäästäjänä.
+- Etusivun, elokuvien ja sarjojen tyylit, esimerkiksi **Karuselli** ja **Laajeneva kortti**.
+- Yläpalkit, kuten Kutistuva, Leveä palkki ja Reunapalkki.
+- Iso taustakuva, nimilogo ja traileri valitusta elokuvasta tai sarjasta. Kuvan tummennus on säädettävissä.
+- Jatka katsomista -rivillä myös Netflixin ja Disney+:n kesken jääneet.
+- Taustat, kello, korttikoko, fontti, väripaketit ja animaatiot. Asetuksissa iso esikatselu.
+- Näytönsäästäjä elokuvien kuvilla ja **kevyt tila** heikommille laitteille.
 
-### Haku
-- Kodin oma näppäimistö, viimeisimmät haut ja tulokset välilehdillä (elokuvat, sarjat, kokoelmat, kanavat, sovellukset).
+### Haku ja Oma lista
+- Yksi haku kaikkeen: elokuvat, sarjat, näyttelijät, kanavat, TV-ohjelmat ja sovellukset.
+- Puhehaku ja kirjoitusvirheiden tunnistus. Gemini-haku löytää elokuvan juonen kuvauksella (oma avain).
+- Oma lista, kokoelmat, pikasuodattimet ja katselutilastot.
 
 ### IPTV ja TV-opas
-- Xtream Codes ja M3U (get.php-osoite muunnetaan automaattisesti Xtreamiksi). Varapalvelimet, jos pääpalvelin ei vastaa.
-- TV-näkymä: kapea kategoriapaneeli ja 3 tunnin opas. Ohjelmakohdistin liikkuu ohjelma kerrallaan, ja valitun ohjelman tiedoissa näkyy kolme seuraavaa.
-- **Opastila soittimessa:** oikea nuoli avaa koko ruudun kuvan päälle neljän kanavan oppaan.
-- Opas palvelulta tai omasta XMLTV-osoitteesta. Ohjelmat osuvat oikeille kanaville myös maakohtaisilla etuliitteillä.
-- Suosikit, omat ryhmät, piilotus, uudelleennimeäminen, maakoodisuodatin ja saman kanavan laatujen yhdistäminen.
+- Xtream Codes ja M3U, varapalvelimet ja opas palvelulta tai omasta XMLTV-osoitteesta.
+- **Opasnäkymä:** iso esikatselu, maasuodatin ja ohjelma alusta, jos palvelu tukee sitä.
+- Neljä kanavaa yhtä aikaa ruudulla ja pienoissoitin, joka jatkaa kanavaa Kodin muilla sivuilla.
+- Muistutus mille tahansa tulevalle ohjelmalle.
+- Suosikit, omat ryhmät, piilotus, uudelleennimeäminen ja oma kanavajärjestys.
+- Ilmoitus ennen kuin IPTV-tilaus loppuu.
 
 ### Elokuvat ja sarjat
-- Kategoriat (myös julisteseinä- ja taustakuvanäkymä), automaattiset genret, suodattimet ja järjestys (IMDb, Rotten Tomatoes, uusimmat, nimi).
-- Rivit: Sinulle (peukkujen perusteella), palkitut (Oscar, Emmy, Golden Globe), teemarivit (esim. aikamatkat, ryöstöt, true crime), MDBList-listat ja kokoelmat.
-- Tietosivu: kuvaus, arvosanat, palkinnot, traileri, näyttelijät, kokoelma, suositukset, versiot (laatu ja ääni) ja peukut.
-- Sarjoissa jaksot ensin ja kausilista. Oma lista, katsotut ja Uudet jaksot.
-- Jos elokuvan tiedosto ei toimi, soitin vaihtaa itse saman elokuvan toiseen versioon samasta kohdasta.
+- Automaattiset kategoriat, suodattimet ja järjestys arvosanan, uutuuden tai nimen mukaan.
+- Rivit: Sinulle, Top 25, Palkitut, teemarivit, MDBList-listat ja kokoelmat.
+- Tietosivulla kuvaus, arvosanat, palkinnot, traileri, näyttelijät, suositukset ja eri versiot.
+- Jokainen elokuva ja jakso jatkuu omasta kohdastaan.
+- Jos tiedosto ei toimi, soitin vaihtaa itse saman elokuvan toiseen versioon.
 
 ### Urheilu
-- Otteluohjelmat, tulokset, sarjataulukot, pörssit ja pudotuspelikaaviot: jalkapallo (UCL, suuret sarjat, Veikkausliiga), NHL ja Liiga, NBA, Euroliiga ja Korisliiga, NFL, UFC ja muita.
-- Joukkueiden logot ja värit, suosikkijoukkueet, muistutukset ja suosikkikanavat.
-- Kanava löytyy TV-oppaasta automaattisesti, ja keltainen nappi avaa käynnissä olevan ottelun suoraan koko ruudulle.
+- Ottelut, livetulokset, sarjataulukot ja pörssit: jalkapallo, NHL, Liiga, NBA, Euroliiga, Korisliiga, NFL, UFC ja muita.
+- Ottelun kanava löytyy TV-oppaasta automaattisesti.
+- Suosikkijoukkueet, muistutukset ja mahdollisuus piilottaa tulokset.
 
 ### Soitin
-- Ääniraidat, tekstitykset, automaattinen tekstityskieli ja SubDL-haku. Raitavalinnat muistetaan.
-- Ääni- ja tekstitysviive, yötila, puheen korostus ja kuvasuhteet.
-- Kelaus suorassa lähetyksessä, edellinen kanava, intron ohitus ja seuraava jakso.
+- OK-napista kaikki yhdellä kertaa: napit, aikajana ja IPTV:ssä kuvan ja äänen laatu sekä viimeksi katsotut kanavat.
+- Urheilusoittimessa ottelun joukkueet, tauko ja 30 sekunnin kelaus.
+- Tekstitykset, SubDL-haku ja tekstityksen ajoitus. Tekstitys nousee nappien yläpuolelle.
+- Dolby-, DTS- ja MP2-ääni kuuluu, vaikka laite ei osaisi purkaa sitä.
+- Yötila, puheen korostus, kuvasuhteet, intron ohitus ja seuraava jakso.
 
 ### Kaukosäädin, puhelin ja muut
 - Nappien uudelleenmääritys, pikavalikko, uniajastin, YouTuben mainosten ohitus ja HDMI-tulojen vaihto.
-- Puhelimella: kaukosäädin, kategoriat, kanavat, opas, kanavien yhdistäminen, API-avaimet, logot, taustakuva ja varmuuskopio.
-- Trakt-synkronointi, WireGuard-VPN ja linkit omiin suoratoistopalveluihin.
+- Puhelin kaukosäätimenä sekä kanavien, avainten, logojen ja taustakuvan hallintaan.
+- Trakt: Jatka katsomista, Oma lista, katsotut ja peukut samoina telkkarissa ja puhelimessa.
+- Automaattinen varmuuskopio kerran päivässä, halutessa myös USB-tikulle.
+- WireGuard-VPN ja linkit omiin suoratoistopalveluihin.
 
 ---
 

@@ -28,22 +28,20 @@ Android TV:llä valitse ensimmäisellä Home-painalluksella oletuskotinäkymäks
 
 ## 2. Ohjattu käyttöönotto
 
-Koti näyttää ohjatun käyttöönoton **ensimmäisellä avauksella**, ennen etusivua. Se on pakollinen kerran, ja sen jälkeen sitä ei näytetä uudelleen. Jokaisella sivulla on yksi asia:
+Koti näyttää ohjatun käyttöönoton **ensimmäisellä avauksella**, ennen etusivua:
 
-1. **Kieli** (toistaiseksi suomi).
-2. **Täytetäänkö puhelimella vai kaukosäätimellä.** Puhelimella on helpointa: lue QR-koodi puhelimella (laitteiden pitää olla samassa kotiverkossa), niin tunnukset ja avaimet kirjoitetaan puhelimen sivulla. Tällä sivulla voi myös **palauttaa varmuuskopion** puhelimelta.
+1. **Kieli:** suomi tai englanti.
+2. **Puhelin tai kaukosäädin.** Puhelimella on helpointa: lue ruudun QR-koodi (laitteiden pitää olla samassa kotiverkossa), niin tunnukset ja avaimet kirjoitetaan puhelimen sivulla. Puhelimelta voi myös **palauttaa varmuuskopion**. Kaukosäätimellä kysytään yksi asia kerrallaan.
 3. **IPTV-tunnukset:**
    - **Xtream Codes**: palvelimen osoite (esim. `http://palvelin.com:8080`), käyttäjätunnus ja salasana.
    - **M3U**: soittolistan osoite. Jos osoite on muotoa `…/get.php?username=…&password=…`, Koti muuntaa sen automaattisesti Xtreamiksi, jolloin elokuvat, sarjat ja TV-opas toimivat paremmin.
-   - Jos et käytä IPTV:tä, valitse **En käytä IPTV:tä**.
+   - IPTV:n voi myös ohittaa, jos et käytä sitä.
 4. **Lataus:** kanavat, elokuvat ja sarjat haetaan. Iso palvelu voi viedä muutaman minuutin.
-5. **TMDB-avain** (kuvaukset, julisteet, trailerit). Elokuvien ja sarjojen läpikäynti alkaa heti, ja sen edistyminen näkyy oikeassa yläkulmassa ("TMDB n %") ensimmäisen kerran ajan.
-6. **OMDb-avain** (IMDb- ja Rotten Tomatoes -arvosanat, palkinnot).
-7. **MDBList-avain** (listat). Jokaisen avaimen kohdalla on QR-koodi sivulle, josta saat ilmaisen avaimen. Avaimet voi ohittaa ja lisätä myöhemmin.
-8. **Maat ja kielet:** valitse kielitunnukset, joiden kategoriat jäävät näkyviin (esim. **FI** ja **EN**). Pidä nimikkeitä alle 40 000 (kohta 3).
-9. **Ulkoasu:** etusivun tyyli ja värit. Lopussa näkyy arvio, milloin elokuvat ja sarjat ovat valmiina.
+5. **Maat:** valitse, minkä maiden ja kielten kategoriat jäävät näkyviin (esim. **FI** ja **EN**). Pidä nimikkeitä alle 40 000 (kohta 3).
+6. **Lisäpalvelut:** TMDB (kuvat, trailerit ja automaattiset kategoriat, suositeltu), arvosanat ja listat. Avaimet ovat ilmaisia, ja ne voi lisätä myöhemminkin (kohta 4).
+7. **Värit**, ja Koti on valmis.
 
-Jos vaihdat myöhemmin IPTV-tunnukset, Koti tekee vain latauksen ja kielivalinnan uudelleen.
+Elokuvien ja sarjojen kategoriat valmistuvat taustalla. Kotia voi käyttää sillä aikaa.
 
 ### 2.1 TV-opas (EPG)
 
@@ -245,7 +243,7 @@ Kun komennot on ajettu, kehittäjäasetusten virheenkorjauksen voi kytkeä pois.
 
 ## 10. Asetukset lyhyesti
 
-Asetusten vasen valikko (1.3.8):
+Asetusten vasen valikko:
 
 | Kohta | Mitä siellä on |
 |---|---|
